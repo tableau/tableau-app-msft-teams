@@ -37,7 +37,7 @@ Click the **Get it now** button to start the installation process
 
 ![Tableau cloud app listing](/public/images/image50.png)
 
-Confirm you see the icons for Teams, PowerPoint, and Word in the list of host products
+Confirm you see the icons for Teams, PowerPoint, Word, and Excel in the list of host products
 
 ![app install part 1](/public/images/image51.png)
 
@@ -86,7 +86,22 @@ If you have already installed the Tableau app from the marketplace, it should co
 
 If you installed the Tableau app using a Setup Policy, then you will need to follow the steps from [Option A](#option-a-teams-and-office).  This will ensure the proper permissions are granted to the app, so that it can work in Office products as well as Teams.
 
+### Optional: Enable Pulse digests and alerts in Teams
+Tableau Cloud can deliver Pulse digests and alerts to your users through the Tableau app in Teams.  To turn this on:
+
+1. In Tableau Cloud, a site admin opens the site **Settings** page and enables Microsoft Teams as a delivery channel for Pulse digests.
+2. Make sure the Tableau app is installed for your users in Teams.  A [Setup Policy](#optional-auto-pin-the-app-in-teams) is the easiest way to do this.
+3. Each user opens the Tableau app in Teams at least once.  This links their Teams account to their Tableau user, so the app knows where to send their digests.
+
+Users choose which metrics they follow, and how often they get digests, from Tableau Cloud.  See [Pulse digests and alerts](HOW_TO_USE_TEAMS.md#pulse-digests-and-alerts) for what users will see.  Pulse digests and alerts are not available for Tableau Server.
+
 ## Tableau Server
+
+The Tableau Server app package includes the Teams app as well as the Office add-in for PowerPoint, Word, and Excel.  Before you start, make sure your Tableau Server meets the networking requirements in the [Prerequisites](#prerequisites):
+
+* Your Tableau Server must be reachable over the public internet from the Tableau app service.  If it is behind a firewall, allow incoming HTTPS requests from the ```4.152.0.0/15``` and ```20.2.0.0/16``` CIDR blocks.
+* The Tableau Server URL you enter during [setup](#step-2-configure-the-app-to-work-with-your-tableau-sites) must resolve to your Tableau Server from the public internet, not just from your internal network.
+* A quick check: if a user can open your Tableau Server URL in a browser without being connected to the VPN, the Tableau app service can most likely reach it as well.
 
 ### Step 1.1: Get the Tableau App manifest
 
@@ -98,6 +113,13 @@ Download the manifest (zip file) titled ‘tableau-server-app-for-teams.zip’ f
 
 Once the changes have been saved, re-create the zip file and use that as your app package file.  The zip file should not contain any folders within it.
 
+#### Upgrading from an earlier version
+If you already uploaded an earlier version of the Tableau Server app package (for example, version 2.0.2, which supports only Word and PowerPoint), download the latest package from this repository and repeat the edits above.  Microsoft only accepts an updated package when its ```version``` is higher than the one already uploaded, so don't change the ```version``` or ```id``` fields in manifest.json.  Then upload the new package in the same places you uploaded the original:
+
+* In the Teams Admin Center, open the Tableau app on the **Manage Apps** page and use **Upload file** to replace the existing app package.
+* In the Microsoft 365 Admin Center, open the Tableau app on the **Agents -> All Agents** tab and choose the option to update the deployment with the new package.
+
+Once the update reaches your users, the Tableau button will appear in the Excel ribbon.  As with a first-time install, this can take a while[^2].
 ### Step 1.2: Install the Tableau App for Teams
 
 Login to the [Teams Admin Center](https://admin.teams.microsoft.com) and navigate to **Teams Apps \-\> Manage Apps** page.  This is where you can manage what apps are available for users to install.  Click on the **Upload new App** button and upload the manifest zip file from Step 1.1\.  
@@ -128,7 +150,7 @@ Apply a policy template if desired, and Accept the required permissions[^1].  Af
 
 ## First time setup
 
-When you install the app for the first time, Teams will prompt you to open the app.  This brings you to the Tableau app’s Personal tab.  Assuming no sites have already been configured for the Teams tenant, you will see a different landing page that prompts you to enter some authentication details.  If you open the app from Microsoft Word or Powerpoint (instead of Teams) you will see a similar Initial Setup page.  The Teams app and Office addin use the same site configurations, so if you add a site in Teams it will also work in Office (and vice versa).
+When you install the app for the first time, Teams will prompt you to open the app.  This brings you to the Tableau app’s Personal tab.  Assuming no sites have already been configured for the Teams tenant, you will see a different landing page that prompts you to enter some authentication details.  If you open the app from Microsoft Word, PowerPoint, or Excel (instead of Teams) you will see a similar Initial Setup page.  The Teams app and Office addin use the same site configurations, so if you add a site in Teams it will also work in Office (and vice versa).
 
 If you are using Tableau Server and want to use the [default site](https://help.tableau.com/current/server/en-us/sites_intro.htm#the-default-site), leave the site name input field blank.
 ![Ininital setup](/public/images/image8.png)
@@ -167,7 +189,7 @@ teams.cloud.microsoft
 *.teams.cloud.microsoft
 *.sharepoint.com
 ```
-The first domain is where our app service is hosted, the next 4 cover Microsoft Teams, and the last one covers Word/PPT files (since they are stored in SharePoint).  You may need to specify additional domains, if you are using the app in other platforms (outlook, m365, etc).  Microsoft provides a list of domains for their platforms [here](https://learn.microsoft.com/en-us/microsoft-365/enterprise/urls-and-ip-address-ranges?view=o365-worldwide#microsoft-teams).  
+The first domain is where our app service is hosted, the next 4 cover Microsoft Teams, and the last one covers Word, PowerPoint, and Excel files (since they are stored in SharePoint).  You may need to specify additional domains, if you are using the app in other platforms (outlook, m365, etc).  Microsoft provides a list of domains for their platforms [here](https://learn.microsoft.com/en-us/microsoft-365/enterprise/urls-and-ip-address-ranges?view=o365-worldwide#microsoft-teams).  
 
 Click on the below image, to watch our getting started [video](https://www.youtube.com/watch?v=nsa123RgCO0) on YouTube:
 

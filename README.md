@@ -9,7 +9,9 @@ The Tableau Cloud app for Microsoft M365 is an app in the MSFT Teams Marketplace
 * Microsoft Teams
 * Microsoft Word
 * Microsoft PowerPoint
+* Microsoft Excel
 
+Tableau Cloud users can also receive [Tableau Pulse](https://help.tableau.com/current/online/en-us/pulse_intro.htm) digests and alerts directly in Teams.  See [Pulse digests and alerts](HOW_TO_USE_TEAMS.md#pulse-digests-and-alerts) for details.
 
 As the name implies, the version in the Teams Marketplace is only for Tableau Cloud.  It is also possible to use app with Tableau Server, by side-loading the app package from this repository.  Side-loading is required, because the app manifest needs to be updated to point to the customer's Tableau Server environment domains.  See the [Setup Guide](SETUP.md) for additional details.
 

@@ -2,7 +2,7 @@
 
 This document describes how to use the Tableau app within Microsoft Office
 
-The Tableau app for Microsoft Office is available as an [Office add-in](https://learn.microsoft.com/en-us/office/dev/add-ins/overview/office-add-ins) for Microsoft Word and Microsoft PowerPoint. The add-in allows you to search for and embed Tableau views (dashboards) and Pulse metrics directly into your documents and presentations. Once embedded, the views and metrics are rendered as images that can be resized and positioned like any other image in Office.  We also provide an easy way to refresh those images, with the latest from Tableau.
+The Tableau app for Microsoft Office is available as an [Office add-in](https://learn.microsoft.com/en-us/office/dev/add-ins/overview/office-add-ins) for Microsoft Word, Microsoft PowerPoint, and Microsoft Excel. In Word and PowerPoint, the add-in allows you to search for and embed Tableau views (dashboards) and Pulse metrics directly into your documents and presentations. Once embedded, the views and metrics are rendered as images that can be resized and positioned like any other image in Office.  We also provide an easy way to refresh those images, with the latest from Tableau.  In Excel, the add-in imports data from Tableau into your spreadsheet, and can refresh it later.  See [Microsoft Excel](#microsoft-excel) for details.
 
 ## Microsoft PowerPoint
 
@@ -15,7 +15,7 @@ To use the Tableau add-in in Word, first open a document. The Tableau button wil
 
 ![Word embedded view](/public/images/image34.png)
 
-## Usage Guide
+## Usage Guide (Word and PowerPoint)
 
 ### Insert Viz Image
 
@@ -56,6 +56,34 @@ Once your Tableau content has been added to your presentation, it will likely ne
 
 The app will fetch new images from Tableau for each marked card, and display the status inline.  It may take a few seconds after the job says complete, for the changes to appear in the presentation.  
 
+## Microsoft Excel
+
+To use the Tableau add-in in Excel, first open a workbook. The Tableau button will appear at the right side of the **Home** tab in the Office ribbon. Click on the **Tableau** button to open the add-in task pane on the right side of the screen.  Excel support requires a version of Excel that supports [ExcelApi 1.18](https://learn.microsoft.com/en-us/javascript/api/requirement-sets/excel/excel-api-requirement-sets).
+
+### Import Data from Tableau
+
+Click the **Import Data from Tableau** button and choose where to import data from:
+
+* **Import from a Tableau View** - Search for a view (or pick one of your favorites), and import the data behind it.  The data is placed in the current sheet as a table.
+* **Import from a Data Source** - Pick a published data source, then choose the fields you want, along with any filters and aggregation.  Use **Preview** to check the results before you click **Import Data**.  Only data sources tagged with ```Excel``` appear in this list, so ask the data source owner to [add the tag](https://help.tableau.com/current/pro/desktop/en-us/tags.htm) if you can't find the one you need.
+* **Import from a URL** - Paste the link to a Tableau view or custom view to import its data.
+
+Excel sheets have a maximum size, so large data sets may not fit.  Use the **Rows to Import** option to import the first or last N rows, or let the app fit as many rows as the sheet can hold.  If the data is cut short, the app will tell you how many rows or columns were left out.
+
+### Refresh Data
+
+Click the **Refresh Data** button to see a list of the sheets that were imported from Tableau.  Select the sheets you want to update and refresh them.  You can choose whether the refreshed data replaces the data in the current sheet or goes into a new sheet.  To change what happens by default, use the **Default Refresh Behavior** setting on the **Settings** page.
+
+### Explore in Tableau
+
+*Available only for Tableau Cloud.*  Click **Explore in Tableau** to create a Tableau data source from the data in the current sheet, and open it in a Tableau Cloud web authoring session.  See the [Tableau help](https://help.tableau.com/current/online/en-us/teams_explore.htm#export-excel-data-to-tableau-cloud) for more details.
+
+### Using Excel with Tableau Server
+
+The Excel add-in is included in the [Tableau Server app package](SETUP.md#tableau-server).  Importing and refreshing data work with Tableau Server, with these differences:
+
+* **Explore in Tableau** is not supported on Tableau Server.
+* **Import from a Data Source** uses the [VizQL Data Service](https://help.tableau.com/current/api/vizql-data-service/en-us/index.html), which must be available on your Tableau Server.  If it isn't, you can still import data from views and URLs.
 ## Settings
 
 Click on the **Settings** button at the bottom of the task pane, to manage the app's settings. 
@@ -77,4 +105,4 @@ Access to this page is restricted to users who have an Admin role in Tableau.  I
 * Wondering how the app knows which images came from Tableau? When we insert the images into PowerPoint and Word, we also include a [custom tag](https://learn.microsoft.com/en-us/office/dev/add-ins/powerpoint/tagging-presentations-slides-shapes).  This includes some metadata about the image, so we know how to fetch updates for it in the future.  When you copy and paste a tableau-generated image, Office retains that custom tag so it's able to be refreshed.  However, if you *cut* and paste the image, Office will remove the tag and the app won't be able to track it going forward.  Only use *cut and paste* when you want to isolate the image, so that the app cannot refresh it.
 * When the tableau images are generated, we also include a note at the bottom of the image that displays a timestamp of when the image was generated as well as who inserted the image.
 * The add-in requires that you have already configured your Tableau site connection. If you haven't done this yet, you'll be prompted to set up the connection when you first open the add-in. See the [Setup Guide](SETUP.md) for more information.
-* The same site configurations used in Microsoft Teams will work in Office, so if you've already set up the app in Teams, it will work in Word and PowerPoint as well.
+* The same site configurations used in Microsoft Teams will work in Office, so if you've already set up the app in Teams, it will work in Word, PowerPoint, and Excel as well.

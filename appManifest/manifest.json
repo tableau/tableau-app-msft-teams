@@ -1,14 +1,14 @@
 {
-  "$schema": "https://developer.microsoft.com/en-us/json-schemas/teams/v1.21/MicrosoftTeams.schema.json",
-  "manifestVersion": "1.21",
-  "version": "2.0.2",
+  "$schema": "https://developer.microsoft.com/en-us/json-schemas/teams/v1.25/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.25",
+  "version": "2.1.0",
   "id": "ddb52196-dcbf-49d4-9528-6b1bffaa1dbd",
   "developer": {
     "name": "Tableau",
     "mpnId": "6836154",
     "websiteUrl": "https://www.tableau.com/developer",
     "privacyUrl": "https://www.salesforce.com/company/legal/privacy/",
-    "termsOfUseUrl": "https://www.tableau.com/legal/eula"
+    "termsOfUseUrl": "https://www.salesforce.com/content/dam/web/en_us/www/documents/legal/Agreements/software-order-form-supplements/teams-integration-order-form-supplement.pdf?bc=OTH"
   },
   "icons": {
     "color": "icon-color-white.png",
@@ -19,14 +19,11 @@
     "full": "Tableau Server"
   },
   "description": {
-    "short": "Access Tableau's self-service analytics directly in Microsoft 365",
-    "full": "The Tableau Server App for Microsoft 365 is an app designed for any business user. It is easier than ever to access, share, and collaborate on your Tableau dashboards within Microsoft Teams, PowerPoint (Preview), and Word (Preview). Access Tableau through the personal app, channels tabs, and during meetings, ensuring that your trusted data is always at your fingertips, empowering data-driven decision making. Please refer to our detailed [GitHub documentation](https://github.com/tableau/tableau-app-msft-teams) for installation guidance with Server environments. \n\nOnce installed, you can:\n - Integrate key Tableau visualization into your meetings in real-time\n - Share and pin your most relevant Tableau content in message and in channels\n - Embed Tableau visualizations into your PowerPoint presentations & Word documents\n\nNote: The Tableau Server app for Microsoft 365 requires a Tableau license to unlock its full potential. \nNote: Microsoft 365 Addins (PowerPoint, Word) are available in Public Preview.  To see if your Microsoft 365 app supports addins, refer to the [Microsoft documentation](https://learn.microsoft.com/en-us/office/dev/add-ins/develop/unified-manifest-overview#client-and-platform-support)\n\n[Installation Instructions](https://github.com/tableau/tableau-app-msft-teams)\n[Get Started](https://www.tableau.com/products/trial)\n[Contact Us](https://www.tableau.com/about/contact)"
+    "short": "Access Tableau's trusted analytics directly in your Microsoft 365 apps",
+    "full": "The Tableau Server App for Microsoft 365 integrates Tableau visualizations from your Tableau Server directly into Microsoft Teams, PowerPoint, Word, and Excel to eliminate data silos and enable data-driven decision-making across organizations.\n\nKey Capabilities\n - Live Meetings & Messaging: Integrate visualizations into Teams meetings in real time, and share or pin content within channels and messages.\n - Document Embedding: Insert visualizations into PowerPoint presentations and Word documents, and refresh them with the latest data.\n - Excel Data Import: Import data from Tableau views and published data sources into Excel spreadsheets, and refresh it on demand.\n\nInstallation & Requirements\n - Tableau Server: This app package must be updated with your Tableau Server's hostname and uploaded by a Microsoft 365 admin. Follow the [GitHub Documentation](https://github.com/tableau/tableau-app-msft-teams/blob/main/SETUP.md#tableau-server) for installation guidance.\n - Your Tableau Server must be reachable from the Tableau app service over the public internet.\n - PowerPoint, Word & Excel: Check [Microsoft's documentation](https://learn.microsoft.com/en-us/office/dev/add-ins/develop/unified-manifest-overview#client-and-platform-support) for platform compatibility.\n - Licensing: Full functionality requires a Tableau license.\n - Tableau Pulse features, including digests and alerts, are only available in the Tableau Cloud app.\n\nResources\n - [Installation Guidance (GitHub)](https://github.com/tableau/tableau-app-msft-teams)\n - [Tableau Free Trial](https://www.tableau.com/products/trial)\n - [Contact Tableau Support](https://www.tableau.com/about/contact)"
   },
   "accentColor": "#FFFFFF",
-  "supportedChannelTypes": [
-    "sharedChannels",
-    "privateChannels"
-  ],
+  "supportsChannelFeatures": "tier1",
   "staticTabs": [
     {
       "entityId": "tableauCloudTabView",
@@ -100,7 +97,7 @@
   "extensions": [
     {
       "requirements": {
-        "scopes": ["document", "presentation"],
+        "scopes": ["document", "presentation", "workbook"],
         "formFactors": ["desktop"]
       },
       "runtimes": [
@@ -251,6 +248,66 @@
                         "description": "Find Tableau content to embed into your document"
                       },
                       "actionId": "TaskPaneImageEmbedRuntimeShowApp"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "requirements": {
+            "scopes": [ "workbook" ],
+            "capabilities": [
+              {
+                "name":"ExcelApi",
+                "minVersion": "1.18"
+              }
+            ]
+          },
+          "tabs": [
+            {
+              "builtInTabId": "TabHome",
+              "groups": [
+                {
+                  "id": "msgReadGroup",
+                  "label": "Tableau Server",
+                  "icons": [
+                    {
+                      "size": 16,
+                      "url": "https://tableau-ms-teams-prod-gycea7csh5hsbfh5.a02.azurefd.net/office/icons/tableau_icon.png"
+                    },
+                    {
+                      "size": 80,
+                      "url": "https://tableau-ms-teams-prod-gycea7csh5hsbfh5.a02.azurefd.net/office/icons/tableau_icon.png"
+                    },{
+                      "size": 32,
+                      "url": "https://tableau-ms-teams-prod-gycea7csh5hsbfh5.a02.azurefd.net/office/icons/tableau_icon.png"
+                    }
+                  ],
+                  "controls": [
+                    {
+                      "id": "tableauAddinAppButton",
+                      "type": "button",
+                      "label": "Tableau",
+                      "icons": [
+                        {
+                          "size": 16,
+                          "url": "https://tableau-ms-teams-prod-gycea7csh5hsbfh5.a02.azurefd.net/office/icons/tableau_icon.png"
+                        },
+                        {
+                          "size": 80,
+                          "url": "https://tableau-ms-teams-prod-gycea7csh5hsbfh5.a02.azurefd.net/office/icons/tableau_icon.png"
+                        },{
+                          "size": 32,
+                          "url": "https://tableau-ms-teams-prod-gycea7csh5hsbfh5.a02.azurefd.net/office/icons/tableau_icon.png"
+                        }
+                      ],
+                      "supertip": {
+                        "title": "Tableau",
+                        "description": "Find Tableau content to embed into your document"
+                      },
+                      "actionId": "TaskPaneDataEmbedRuntimeShowApp"
                     }
                   ]
                 }

@@ -2,7 +2,7 @@
 
 This document describes how to use the Tableau app within Microsoft Teams
 
-The Tableau app is available as an [Teams app](https://learn.microsoft.com/en-us/microsoftteams/apps-in-teams#partner-apps-created-by-independent-app-developers) for Microsoft Teams. The app allows you to access Tableau through the Personal App, Channel tabs, Messages, and during meetings. 
+The Tableau app is available as an [Teams app](https://learn.microsoft.com/en-us/microsoftteams/apps-in-teams#partner-apps-created-by-independent-app-developers) for Microsoft Teams. The app allows you to access Tableau through the Personal App, Channel tabs, Messages, and during meetings.  Tableau Cloud users can also receive Pulse digests and alerts in Teams. 
 
 ## Personal App
 
@@ -20,6 +20,22 @@ The **Pulse tab** (available only for the Tableau Cloud version of the app), wil
 When viewing the embedded Pulse metric, there is also a subscribe button at the top right.  This lets you subscribe/unsubscribe to metrics you may have found via search.
 
 ![pulse embedded](/public/images/image13.png)
+
+## Pulse digests and alerts
+
+*Available only for the Tableau Cloud version of the app.*
+
+When your Tableau Cloud site admin turns on Teams delivery for Pulse (see the [Setup Guide](SETUP.md#optional-enable-pulse-digests-and-alerts-in-teams)), the Tableau app sends Pulse updates to you as chat messages in Teams.  They also show up in your Teams **Activity** feed.
+
+* **Digests** - A regular summary of the metrics you follow.  Each digest is a card titled *Tableau Pulse for* followed by the date range it covers, with a short AI-generated summary of each metric.  Use the **See Metrics That You Follow** button to open your metrics in Tableau Pulse, or **Manage Digest** to change your digest preferences.
+* **Alerts** - When a metric you follow has an unexpected change between digests, the app sends you an alert card with the details and a link to the metric.
+
+To get digests and alerts in Teams:
+
+1. Follow the Pulse metrics you care about, either in Tableau Cloud or from the **Pulse tab** in the Personal App.
+2. Open the Tableau app in Teams at least once, so it can link your Teams account to your Tableau user.
+
+How often you get digests, which metrics they include (for example, only your favorites), and how they are sorted are all set in your Pulse preferences in Tableau Cloud.  If you've set your digest to show only favorites and you don't have any, the digest will remind you to favorite a metric on the Tableau Pulse website.
 
 ## Channel Tab
 
