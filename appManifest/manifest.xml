@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Legacy Office Add-in manifest (XML) equivalent of the Office Add-in
+  (`extensions`) portion of the unified Teams/M365 manifest.json.
+
+  Only the Office Add-in pieces are represented here:
+    - Word        (Document)     -> Image Embed task pane
+    - PowerPoint  (Presentation) -> Image Embed task pane
+    - Excel       (Workbook)     -> Data Embed task pane
+
+  Teams-only capabilities (tabs, bots, compose/message extensions,
+  notifications, Graph permissions) have NO representation in the legacy
+  Office Add-in XML schema and are intentionally omitted.
+
+-->
+<OfficeApp
+  xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
+  xmlns:ov="http://schemas.microsoft.com/office/taskpaneappversionoverrides"
+  xsi:type="TaskPaneApp">
+
+  <!--
+    NOTE: The unified manifest reuses the Teams app/bot id here. For a
+    standalone (AppSource / sideloaded) Office Add-in this Id must be a
+    unique GUID that is NOT shared with the Teams app id. Replace before
+    publishing as a legacy add-in.
+  -->
+  <Id>ddb52196-dcbf-49d4-9528-6b1bffaa1dbd</Id>
+  <Version>2.0.2</Version>
+  <ProviderName>Tableau</ProviderName>
+  <DefaultLocale>en-US</DefaultLocale>
+  <DisplayName DefaultValue="Tableau Server" />
+  <Description DefaultValue="Access Tableau's self-service analytics directly in Microsoft 365. Embed Tableau visualizations and Pulse metrics into your Word documents, PowerPoint presentations, and Excel workbooks." />
+  <IconUrl DefaultValue="https://tableau-ms-teams-prod-gycea7csh5hsbfh5.a02.azurefd.net/office/icons/tableau_icon.png" />
+  <HighResolutionIconUrl DefaultValue="https://tableau-ms-teams-prod-gycea7csh5hsbfh5.a02.azurefd.net/office/icons/tableau_icon.png" />
+  <SupportUrl DefaultValue="https://www.tableau.com/about/contact" />
+
+  <!-- Domains that may be navigated to inside the task pane (from validDomains). -->
+  <AppDomains>
+    <AppDomain>https://tableau-ms-teams-prod-gycea7csh5hsbfh5.a02.azurefd.net</AppDomain>
+    <AppDomain>https://online.tableau.com</AppDomain>
+  </AppDomains>
+  <!-- formFactors: ["desktop"] ; scopes: document, presentation, workbook -->
+  <Hosts>
+    <Host Name="Document" />
+    <Host Name="Presentation" />
+    <Host Name="Workbook" />
+  </Hosts>
+  <!-- Default (fallback) task pane for clients that don't process VersionOverrides. -->
+  <DefaultSettings>
+    <SourceLocation DefaultValue="https://tableau-ms-teams-prod-gycea7csh5hsbfh5.a02.azurefd.net/office/#/imageEmbed" />
+  </DefaultSettings>
+  <Permissions>ReadWriteDocument</Permissions>
+  <VersionOverrides xmlns="http://schemas.microsoft.com/office/taskpaneappversionoverrides" xsi:type="VersionOverridesV1_0">
+    <Hosts>
+
+      <!-- ============ Word (Document) -> Image Embed ============ -->
+      <!-- Unified manifest capability: WordApi minVersion 1.9. Per-host
+           <Requirements> are not valid inside VersionOverrides; declare
+           requirement sets in the base <Requirements> element if needed. -->
+      <Host xsi:type="Document">
+        <DesktopFormFactor>
+          <ExtensionPoint xsi:type="PrimaryCommandSurface">
+            <OfficeTab id="TabHome">
+              <Group id="officeTabWord">
+                <Label resid="Tableau.GroupLabel" />
+                <Icon>
+                  <bt:Image size="16" resid="Tableau.Icon.16" />
+                  <bt:Image size="32" resid="Tableau.Icon.32" />
+                  <bt:Image size="80" resid="Tableau.Icon.80" />
+                </Icon>
+                <Control xsi:type="Button" id="tableauAddinAppButtonWord">
+                  <Label resid="Tableau.Button.Label" />
+                  <Supertip>
+                    <Title resid="Tableau.Button.Title" />
+                    <Description resid="Tableau.Button.Tooltip" />
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Tableau.Icon.16" />
+                    <bt:Image size="32" resid="Tableau.Icon.32" />
+                    <bt:Image size="80" resid="Tableau.Icon.80" />
+                  </Icon>
+                  <Action xsi:type="ShowTaskpane">
+                    <TaskpaneId>TaskPaneImageEmbedRuntimeApp</TaskpaneId>
+                    <SourceLocation resid="Tableau.ImageEmbed.Url" />
+                  </Action>
+                </Control>
+              </Group>
+            </OfficeTab>
+          </ExtensionPoint>
+        </DesktopFormFactor>
+      </Host>
+
+      <!-- ============ PowerPoint (Presentation) -> Image Embed ============ -->
+      <!-- Unified manifest capability: PowerPointApi minVersion 1.10. -->
+      <Host xsi:type="Presentation">
+        <DesktopFormFactor>
+          <ExtensionPoint xsi:type="PrimaryCommandSurface">
+            <OfficeTab id="TabHome">
+              <Group id="officeTabPpt">
+                <Label resid="Tableau.GroupLabel" />
+                <Icon>
+                  <bt:Image size="16" resid="Tableau.Icon.16" />
+                  <bt:Image size="32" resid="Tableau.Icon.32" />
+                  <bt:Image size="80" resid="Tableau.Icon.80" />
+                </Icon>
+                <Control xsi:type="Button" id="tableauAddinAppButtonPpt">
+                  <Label resid="Tableau.Button.Label" />
+                  <Supertip>
+                    <Title resid="Tableau.Button.Title" />
+                    <Description resid="Tableau.Button.Tooltip" />
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Tableau.Icon.16" />
+                    <bt:Image size="32" resid="Tableau.Icon.32" />
+                    <bt:Image size="80" resid="Tableau.Icon.80" />
+                  </Icon>
+                  <Action xsi:type="ShowTaskpane">
+                    <TaskpaneId>TaskPaneImageEmbedRuntimeApp</TaskpaneId>
+                    <SourceLocation resid="Tableau.ImageEmbed.Url" />
+                  </Action>
+                </Control>
+              </Group>
+            </OfficeTab>
+          </ExtensionPoint>
+        </DesktopFormFactor>
+      </Host>
+
+      <!-- ============ Excel (Workbook) -> Data Embed ============ -->
+      <!-- Unified manifest capability: ExcelApi minVersion 1.18. -->
+      <Host xsi:type="Workbook">
+        <DesktopFormFactor>
+          <ExtensionPoint xsi:type="PrimaryCommandSurface">
+            <OfficeTab id="TabHome">
+              <Group id="msgReadGroup">
+                <Label resid="Tableau.GroupLabel" />
+                <Icon>
+                  <bt:Image size="16" resid="Tableau.Icon.16" />
+                  <bt:Image size="32" resid="Tableau.Icon.32" />
+                  <bt:Image size="80" resid="Tableau.Icon.80" />
+                </Icon>
+                <Control xsi:type="Button" id="tableauAddinAppButtonExcel">
+                  <Label resid="Tableau.Button.Label" />
+                  <Supertip>
+                    <Title resid="Tableau.Button.Title" />
+                    <Description resid="Tableau.Button.Tooltip" />
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Tableau.Icon.16" />
+                    <bt:Image size="32" resid="Tableau.Icon.32" />
+                    <bt:Image size="80" resid="Tableau.Icon.80" />
+                  </Icon>
+                  <Action xsi:type="ShowTaskpane">
+                    <TaskpaneId>TaskPaneDataEmbedRuntimeApp</TaskpaneId>
+                    <SourceLocation resid="Tableau.DataEmbed.Url" />
+                  </Action>
+                </Control>
+              </Group>
+            </OfficeTab>
+          </ExtensionPoint>
+        </DesktopFormFactor>
+      </Host>
+    </Hosts>
+    <Resources>
+      <bt:Images>
+        <bt:Image id="Tableau.Icon.16" DefaultValue="https://tableau-ms-teams-prod-gycea7csh5hsbfh5.a02.azurefd.net/office/icons/tableau_icon.png" />
+        <bt:Image id="Tableau.Icon.32" DefaultValue="https://tableau-ms-teams-prod-gycea7csh5hsbfh5.a02.azurefd.net/office/icons/tableau_icon.png" />
+        <bt:Image id="Tableau.Icon.80" DefaultValue="https://tableau-ms-teams-prod-gycea7csh5hsbfh5.a02.azurefd.net/office/icons/tableau_icon.png" />
+      </bt:Images>
+      <bt:Urls>
+        <bt:Url id="Tableau.ImageEmbed.Url" DefaultValue="https://tableau-ms-teams-prod-gycea7csh5hsbfh5.a02.azurefd.net/office/#/imageEmbed" />
+        <bt:Url id="Tableau.DataEmbed.Url" DefaultValue="https://tableau-ms-teams-prod-gycea7csh5hsbfh5.a02.azurefd.net/office/#/dataEmbed" />
+      </bt:Urls>
+      <bt:ShortStrings>
+        <bt:String id="Tableau.GroupLabel" DefaultValue="Tableau" />
+        <bt:String id="Tableau.Button.Label" DefaultValue="Tableau Server" />
+        <bt:String id="Tableau.Button.Title" DefaultValue="Tableau Server" />
+      </bt:ShortStrings>
+      <bt:LongStrings>
+        <bt:String id="Tableau.Button.Tooltip" DefaultValue="Find Tableau content to embed into your document" />
+      </bt:LongStrings>
+    </Resources>
+    <WebApplicationInfo>
+      <Id>ddb52196-dcbf-49d4-9528-6b1bffaa1dbd</Id>
+      <Resource>api://tableau-ms-teams-prod-gycea7csh5hsbfh5.a02.azurefd.net/ddb52196-dcbf-49d4-9528-6b1bffaa1dbd</Resource>
+      <Scopes>
+        <Scope>openid</Scope>
+        <Scope>profile</Scope>
+        <Scope>User.Read</Scope>
+      </Scopes>
+    </WebApplicationInfo>
+
+  </VersionOverrides>
+</OfficeApp>
