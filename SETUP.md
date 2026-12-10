@@ -25,7 +25,7 @@ Legacy Office add-ins use an XML manifest for installation.  Since this is a non
 
 ### Step 1.1: Get the Tableau App manifest
 
-Download the legacy xml manifest file `manifest.xml` from [this repository](https://github.com/tableau/tableau-app-msft-teams/raw/main/appManifest/manifest.xnml).  Before we can use it though, we’ll have to make some edits.  Open up the manifest.xml file in a text edit.  Search the manifest.json file for all occurrences of ```https://online.tableau.com```.  Replace this with the hostname of your Tableau Server environment.  For example, if your Tableau Server is found at ```https://analytics.company.com``` then you would use ```https://analytics.company.com``` as the new value.  There should be one occurrences that need to be changed:
+Download the legacy xml manifest file `manifest.xml` from [this repository](https://github.com/tableau/tableau-app-msft-teams/raw/main/appManifest/manifest.xml).  Before we can use it though, we’ll have to make some edits.  Open up the manifest.xml file in a text edit.  Search the manifest.json file for all occurrences of ```https://online.tableau.com```.  Replace this with the hostname of your Tableau Server environment.  For example, if your Tableau Server is found at ```https://analytics.company.com``` then you would use ```https://analytics.company.com``` as the new value.  There should be one occurrences that need to be changed:
 
 * ```<AppDomains>```
 
